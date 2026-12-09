@@ -321,6 +321,15 @@ body:not(.about-active) .nav-center.menu-open #navWorks .nav-hand-left {
   opacity: 1 !important;
 }
 
+.cat-label {
+  display: inline;
+  background: #ffffff;
+  color: #000000;
+  padding: 2px 5px;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+}
+
 .cat-item.cat-prints {
   --base-rot: rotate(-22deg);
   transform: var(--base-rot);
