@@ -189,6 +189,10 @@ function updateActiveStream(force = false) {
   const work = (window.projectsById && window.projectsById[projId]) || (window.worksData && window.worksData[projId]);
   if (!work) return;
 
+  if (typeof window.updateLeftInfoBar === 'function') {
+    window.updateLeftInfoBar(work);
+  }
+
   if (titleEl) {
     titleEl.textContent = work.title || 'Project';
   }
@@ -863,9 +867,119 @@ window.addEventListener('DOMContentLoaded', () => {
     });
 
     cornerHands.addEventListener('click', (e) => {
-      // "but not click it" - no action on click
       e.preventDefault();
       e.stopPropagation();
+      openLeftInfoBar();
+    });
+
+    cornerHands.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        openLeftInfoBar();
+      }
+    });
+  }
+
+  // -------------------------------------------------------------------------
+  // Left Info Bar (White overlay bar with adaptive tilted Title/Desc/Materials)
+  // -------------------------------------------------------------------------
+  const leftInfoBar = document.getElementById('leftInfoBar');
+  const leftInfoCloseBtn = document.getElementById('leftInfoCloseBtn');
+  const leftInfoTitle = document.getElementById('leftInfoTitle');
+  const leftInfoDesc = document.getElementById('leftInfoDesc');
+  const leftInfoMaterials = document.getElementById('leftInfoMaterials');
+  const leftInfoTitleSlot = document.getElementById('leftInfoTitleSlot');
+  const leftInfoDescSlot = document.getElementById('leftInfoDescSlot');
+  const leftInfoMaterialsSlot = document.getElementById('leftInfoMaterialsSlot');
+
+  function getAdaptiveAngle(text, shortDeg, medDeg, longDeg, shortMax, medMax) {
+    const len = (text || '').trim().length;
+    if (len <= shortMax) return shortDeg;
+    if (len <= medMax) return medDeg;
+    return longDeg;
+  }
+
+  function applyAdaptiveSlotLayout(slotEl, textEl, text, shortDeg, medDeg, longDeg, shortMax, medMax) {
+    if (!slotEl || !textEl) return;
+    const trimmed = (text || '').trim();
+    if (!trimmed) {
+      slotEl.classList.add('empty');
+      textEl.textContent = '';
+      return;
+    }
+    slotEl.classList.remove('empty');
+    textEl.textContent = trimmed;
+    const deg = getAdaptiveAngle(trimmed, shortDeg, medDeg, longDeg, shortMax, medMax);
+    textEl.style.transform = `rotate(${deg}deg)`;
+
+    // Adjust vertical padding dynamically so tilted text never overlaps neighbors
+    const rad = (Math.abs(deg) * Math.PI) / 180;
+    const w = textEl.offsetWidth || Math.min(150, trimmed.length * 7);
+    const extraPad = Math.ceil((w * Math.sin(rad)) / 2) + 4;
+    slotEl.style.paddingTop = extraPad + 'px';
+    slotEl.style.paddingBottom = extraPad + 'px';
+  }
+
+  function updateLeftInfoBar(work) {
+    if (!leftInfoBar) return;
+    const currentWork = work || (activeProjectId && ((window.projectsById && window.projectsById[activeProjectId]) || (window.worksData && window.worksData[activeProjectId])));
+    if (!currentWork) return;
+
+    applyAdaptiveSlotLayout(leftInfoTitleSlot, leftInfoTitle, currentWork.title, -20, -11, -5, 22, 48);
+    applyAdaptiveSlotLayout(leftInfoDescSlot, leftInfoDesc, currentWork.description, 32, 12, 5, 24, 75);
+    applyAdaptiveSlotLayout(leftInfoMaterialsSlot, leftInfoMaterials, currentWork.materials, -34, -14, -6, 24, 55);
+  }
+
+  function openLeftInfoBar() {
+    if (!leftInfoBar) return;
+    leftInfoBar.classList.add('active');
+    leftInfoBar.setAttribute('aria-hidden', 'false');
+    document.body.classList.add('info-bar-active');
+    updateLeftInfoBar();
+    // Recalculate padding once laid out & visible
+    requestAnimationFrame(() => updateLeftInfoBar());
+  }
+
+  function closeLeftInfoBar() {
+    if (!leftInfoBar) return;
+    leftInfoBar.classList.remove('active');
+    leftInfoBar.setAttribute('aria-hidden', 'true');
+    document.body.classList.remove('info-bar-active');
+  }
+
+  window.updateLeftInfoBar = updateLeftInfoBar;
+  window.closeLeftInfoBar = closeLeftInfoBar;
+
+  if (leftInfoCloseBtn) {
+    leftInfoCloseBtn.addEventListener('click', (e) => {
+      e.preventDefault();
+      e.stopPropagation();
+      closeLeftInfoBar();
+    });
+  }
+
+  if (leftInfoBar) {
+    leftInfoBar.addEventListener('click', (e) => {
+      e.stopPropagation();
+    });
+
+    document.addEventListener('click', (e) => {
+      if (!leftInfoBar.classList.contains('active')) return;
+      if (leftInfoBar.contains(e.target)) return;
+      if (cornerHands && cornerHands.contains(e.target)) return;
+      closeLeftInfoBar();
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && leftInfoBar.classList.contains('active')) {
+        closeLeftInfoBar();
+      }
+    });
+
+    window.addEventListener('resize', () => {
+      if (leftInfoBar.classList.contains('active')) {
+        updateLeftInfoBar();
+      }
     });
   }
 
@@ -1265,6 +1379,7 @@ function openAbout() {
   const bgVid = document.getElementById('aboutBgVideo');
 
   if (isProjectViewActive) restoreMainGrid();
+  if (typeof window.closeLeftInfoBar === 'function') window.closeLeftInfoBar();
   resetAboutStory();
   document.body.classList.add('about-active');
   if (about) about.classList.add('active');

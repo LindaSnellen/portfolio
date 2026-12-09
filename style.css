@@ -438,15 +438,118 @@ body:not(.about-active) .nav-center.menu-open #navWorks .nav-hand-left {
   display: inline-block;
 }
 
-/* Hide on About view or when modals are active */
+/* Hide on About view or when modals / left info bar are active */
 body.about-active .corner-hands,
-body:has(#aboutModal.active) .corner-hands {
+body:has(#aboutModal.active) .corner-hands,
+body.info-bar-active .corner-hands,
+body.project-view-active .corner-hands {
   display: none !important;
 }
 
 body.popup-active .corner-hands {
   opacity: 0.35;
   pointer-events: none;
+}
+
+/* --------------------------------------------------------------------------
+   Left Info Bar (Opens in front of artwork when pressing bottom-left hand)
+   -------------------------------------------------------------------------- */
+.left-info-bar {
+  position: fixed;
+  top: var(--header-height);
+  left: 0;
+  bottom: 0;
+  width: clamp(190px, 15.5vw, 240px);
+  background: #ffffff;
+  z-index: 110;
+  display: none;
+  flex-direction: column;
+  justify-content: flex-end;
+  align-items: center;
+  padding: 24px 16px 14px 16px;
+  overflow-y: auto;
+  overflow-x: hidden;
+  border: none;
+  box-shadow: none !important;
+  scrollbar-width: none;
+}
+
+.left-info-bar::-webkit-scrollbar {
+  display: none;
+}
+
+.left-info-bar.active {
+  display: flex;
+}
+
+body.about-active .left-info-bar,
+body:has(#aboutModal.active) .left-info-bar,
+body.project-view-active .left-info-bar {
+  display: none !important;
+}
+
+.left-info-content {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 16px;
+  margin-bottom: 18px;
+  flex-shrink: 0;
+}
+
+.left-info-slot {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.left-info-slot.empty {
+  display: none;
+}
+
+.left-info-text {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 400;
+  line-height: 1.45;
+  letter-spacing: 0.03em;
+  color: #000000;
+  text-align: center;
+  max-width: 155px;
+  word-wrap: break-word;
+  overflow-wrap: break-word;
+  white-space: normal;
+  transform-origin: center center;
+}
+
+.left-info-title {
+  font-weight: 500;
+}
+
+.left-info-close-hand {
+  background: transparent;
+  border: none;
+  outline: none;
+  padding: 6px;
+  margin-top: 4px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  box-shadow: none !important;
+}
+
+.left-info-hand-img {
+  height: 20px;
+  width: auto;
+  object-fit: contain;
+  display: block;
+  transform: rotate(90deg);
+  pointer-events: none;
+  user-select: none;
 }
 
 @media (max-width: 600px) {
@@ -459,6 +562,16 @@ body.popup-active .corner-hands {
 
   .corner-hand {
     height: 13px;
+  }
+
+  .left-info-bar {
+    width: 65vw;
+    max-width: 240px;
+    padding: 20px 14px 14px 14px;
+  }
+
+  .left-info-hand-img {
+    height: 16px;
   }
 }
 
