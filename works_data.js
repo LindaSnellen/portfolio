@@ -82,7 +82,8 @@ const workLeftovers = {
   materials: "Sculpted textiles, photographic print",
   pictures: [
     "works/leftovers/leftovers.JPG",           // Main hero picture
-    "works/leftovers/0C1A6848.JPG"
+    "works/leftovers/0C1A6848.JPG",
+    "works/leftovers/1.png"
   ]
 };
 
@@ -93,8 +94,8 @@ const workCalendar = {
   description: "A seasonal woodblock print and typography calendar exploring celestial motifs, carved reliefs, and print cycles.",
   materials: "Woodcut print, relief ink on cotton paper",
   pictures: [
-    "works/Ceaser's month/Calender.JPG",      // Main hero picture
-    "works/Ceaser's month/calenderPrint.jpeg"
+    "works/Ceaser's month/calenderPrint.jpeg", // Main hero picture
+    "works/Ceaser's month/Calender.JPG"
   ]
 };
 
@@ -119,8 +120,8 @@ const workVreemdeEend = {
   description: "An animated visual work exploring tactile character movement, narrative oddity, and the concept of the outsider.",
   materials: "Animation, video",
   pictures: [
-    "works/Vreemde eend in de bijt/Vreemde eend in de bijt.mp4",
-    "works/Vreemde eend in de bijt/DuckForGif.gif"
+    "works/Vreemde eend in de bijt/DuckForGif.gif",            // Main hero picture
+    "works/Vreemde eend in de bijt/Vreemde eend in de bijt.mp4"
   ]
 };
 
@@ -131,6 +132,7 @@ const workBecoming = {
   description: "A cinematic moving image study exploring metamorphosis, transformation, and bodily form.",
   materials: "Video, sound",
   pictures: [
+    "works/Becoming/IamFreegif.gif",                           // Main hero picture
     "works/Becoming/Final_Becoming.mp4"
   ]
 };

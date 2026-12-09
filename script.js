@@ -99,6 +99,8 @@ const artworkRatios = {
   'vreemde eend in de bijt.mp4': 1.3333,
   'duckforgif.gif': 1.3333,
   'final_becoming.mp4': 1.9439,
+  'iamfreegif.gif': 1.9394,
+  'leftovers/1.png': 0.4855,
   'sample_work_1.jpg': 1.4000,
   'sample_work_2.jpg': 2.1013,
   'sample_work_3.jpg': 2.1013
