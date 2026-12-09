@@ -516,24 +516,25 @@ body.project-view-active .left-info-bar {
   font-family: var(--font-mono);
   font-size: 11px;
   font-weight: 400;
-  line-height: 1.45;
+  line-height: 1.75;
   letter-spacing: 0.03em;
   color: #000000;
   text-align: center;
-  max-width: 155px;
+  max-width: 160px;
   word-wrap: break-word;
   overflow-wrap: break-word;
   white-space: normal;
   transform-origin: center center;
-  text-shadow:
-    0 0 2px #ffffff,
-    0 0 4px #ffffff,
-    0 0 8px rgba(255, 255, 255, 0.96),
-    0 0 14px rgba(255, 255, 255, 0.92),
-    1px 1px 0 rgba(255, 255, 255, 0.9),
-    -1px -1px 0 rgba(255, 255, 255, 0.9),
-    1px -1px 0 rgba(255, 255, 255, 0.9),
-    -1px 1px 0 rgba(255, 255, 255, 0.9);
+  text-shadow: none;
+}
+
+.left-info-highlight {
+  display: inline;
+  background: #ffffff;
+  color: #000000;
+  padding: 2px 5px;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
 }
 
 .left-info-title {
@@ -541,10 +542,10 @@ body.project-view-active .left-info-bar {
 }
 
 .left-info-close-hand {
-  background: transparent;
+  background: #ffffff;
   border: none;
   outline: none;
-  padding: 6px;
+  padding: 4px 6px;
   margin-top: 4px;
   display: inline-flex;
   align-items: center;
@@ -562,9 +563,7 @@ body.project-view-active .left-info-bar {
   transform: rotate(90deg);
   pointer-events: none;
   user-select: none;
-  filter:
-    drop-shadow(0 0 2px rgba(255, 255, 255, 0.95))
-    drop-shadow(0 0 6px rgba(255, 255, 255, 0.9));
+  filter: none;
 }
 
 @media (max-width: 600px) {

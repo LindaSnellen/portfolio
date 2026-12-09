@@ -908,7 +908,11 @@ window.addEventListener('DOMContentLoaded', () => {
       return;
     }
     slotEl.classList.remove('empty');
-    textEl.textContent = trimmed;
+    textEl.textContent = '';
+    const span = document.createElement('span');
+    span.className = 'left-info-highlight';
+    span.textContent = trimmed;
+    textEl.appendChild(span);
     const deg = getAdaptiveAngle(trimmed, shortDeg, medDeg, longDeg, shortMax, medMax);
     textEl.style.transform = `rotate(${deg}deg)`;
 
