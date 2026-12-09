@@ -21,8 +21,8 @@
 const workJanKlaassen = {
   id: "jan-klaassen",
   title: "Jan Klaassen",
-  description: "",
-  materials: "",
+  description: "Description",
+  materials: "Materials",
   pictures: [
     "works/Jan Klaassen/Jan Klaassen.JPG",  // Main hero picture
     "works/Jan Klaassen/Janklaassen2.JPG",
@@ -34,8 +34,8 @@ const workJanKlaassen = {
 const workStuffedAnimals = {
   id: "stuffed-animals",
   title: "Looking for a lost memory",
-  description: "",
-  materials: "",
+  description: "Description",
+  materials: "Materials",
   pictures: [
     "works/Looking for a lost memory/lostmemory.jpg",    // Main hero picture
     "works/Looking for a lost memory/knuffie.jpg",
@@ -49,8 +49,8 @@ const workStuffedAnimals = {
 const workPhotobook = {
   id: "photobook",
   title: "Clown in me",
-  description: "",
-  materials: "",
+  description: "Description",
+  materials: "Materials",
   pictures: [
     "works/Clown in me/mouth.jpg",         // Main hero picture
     "works/Clown in me/arm.png",
@@ -65,8 +65,8 @@ const workPhotobook = {
 const workCreatureButterfly = {
   id: "creature-butterfly",
   title: "Childhood Drawing Come To Life",
-  description: "",
-  materials: "",
+  description: "Description",
+  materials: "Materials",
   pictures: [
     "works/Childhood Drawing Come To Life/creaturelooking.gif", // Main hero picture
     "works/Childhood Drawing Come To Life/butterflyflying.gif",
@@ -78,8 +78,8 @@ const workCreatureButterfly = {
 const workLeftovers = {
   id: "leftovers",
   title: "leftovers",
-  description: "",
-  materials: "",
+  description: "Description",
+  materials: "Materials",
   pictures: [
     "works/leftovers/leftovers.JPG",           // Main hero picture
     "works/leftovers/0C1A6848.JPG",
@@ -91,8 +91,8 @@ const workLeftovers = {
 const workCalendar = {
   id: "calendar",
   title: "Ceaser's month",
-  description: "",
-  materials: "",
+  description: "Description",
+  materials: "Materials",
   pictures: [
     "works/Ceaser's month/calenderPrint.jpeg", // Main hero picture
     "works/Ceaser's month/Calender.JPG"
@@ -103,8 +103,8 @@ const workCalendar = {
 const workPatterns = {
   id: "patterns",
   title: "patronen",
-  description: "",
-  materials: "",
+  description: "Description",
+  materials: "Materials",
   pictures: [
     "works/patronen/coverpatterns.jpg",  // Main hero picture
     "works/patronen/patternspage1.jpg",
@@ -117,8 +117,8 @@ const workPatterns = {
 const workVreemdeEend = {
   id: "vreemde-eend",
   title: "Vreemde eend in de bijt",
-  description: "",
-  materials: "",
+  description: "Description",
+  materials: "Materials",
   pictures: [
     "works/Vreemde eend in de bijt/DuckForGif.gif",            // Main hero picture
     "works/Vreemde eend in de bijt/Vreemde eend in de bijt.mp4"
@@ -129,8 +129,8 @@ const workVreemdeEend = {
 const workBecoming = {
   id: "becoming",
   title: "The Becoming",
-  description: "",
-  materials: "",
+  description: "Description",
+  materials: "Materials",
   pictures: [
     "works/Becoming/IamFreegif.gif",                           // Main hero picture
     "works/Becoming/Final_Becoming.mp4"

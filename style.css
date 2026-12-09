@@ -460,7 +460,7 @@ body.popup-active .corner-hands {
   left: 1.5rem;
   bottom: 12px;
   width: clamp(190px, 15.5vw, 240px);
-  background: #ffffff;
+  background: transparent;
   z-index: 110;
   display: none;
   flex-direction: column;
@@ -471,6 +471,7 @@ body.popup-active .corner-hands {
   overflow-x: hidden;
   border: none;
   box-shadow: none !important;
+  pointer-events: none;
   scrollbar-width: none;
 }
 
@@ -497,6 +498,7 @@ body.project-view-active .left-info-bar {
   gap: 16px;
   margin-bottom: 18px;
   flex-shrink: 0;
+  pointer-events: auto;
 }
 
 .left-info-slot {
@@ -523,6 +525,15 @@ body.project-view-active .left-info-bar {
   overflow-wrap: break-word;
   white-space: normal;
   transform-origin: center center;
+  text-shadow:
+    0 0 2px #ffffff,
+    0 0 4px #ffffff,
+    0 0 8px rgba(255, 255, 255, 0.96),
+    0 0 14px rgba(255, 255, 255, 0.92),
+    1px 1px 0 rgba(255, 255, 255, 0.9),
+    -1px -1px 0 rgba(255, 255, 255, 0.9),
+    1px -1px 0 rgba(255, 255, 255, 0.9),
+    -1px 1px 0 rgba(255, 255, 255, 0.9);
 }
 
 .left-info-title {
@@ -539,6 +550,7 @@ body.project-view-active .left-info-bar {
   align-items: center;
   justify-content: center;
   flex-shrink: 0;
+  pointer-events: auto;
   box-shadow: none !important;
 }
 
@@ -550,6 +562,9 @@ body.project-view-active .left-info-bar {
   transform: rotate(90deg);
   pointer-events: none;
   user-select: none;
+  filter:
+    drop-shadow(0 0 2px rgba(255, 255, 255, 0.95))
+    drop-shadow(0 0 6px rgba(255, 255, 255, 0.9));
 }
 
 @media (max-width: 600px) {
