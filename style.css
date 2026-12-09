@@ -740,10 +740,11 @@ body.project-view-active .left-info-bar {
 }
 
 /* --------------------------------------------------------------------------
-   Unified Equal-Height Hero Display (All images, GIFs, and videos match height)
+   Unified Equal-Height Hero Display (One work per screen with white space,
+   all images, GIFs, and videos sharing the exact same height)
    -------------------------------------------------------------------------- */
 .project-hero-col .work-box {
-  padding: clamp(44px, 7.5vh, 84px) clamp(14px, 1.8vw, 28px);
+  padding: clamp(28px, 4vh, 52px) clamp(24px, 3vw, 48px);
 }
 
 .project-hero-col .empty-placeholder {
@@ -754,10 +755,10 @@ body.project-view-active .left-info-bar {
 
 .project-hero-col .empty-placeholder img,
 .project-hero-col .empty-placeholder video {
-  height: 100% !important;
+  height: min(64vh, 36vw) !important;
   width: auto !important;
   max-height: 100% !important;
-  max-width: none !important;
+  max-width: 100% !important;
   object-fit: contain !important;
   display: block;
   margin: auto;
@@ -767,7 +768,12 @@ body.project-view-active .left-info-bar {
 
 @media (max-width: 600px) {
   .project-hero-col .work-box {
-    padding: 15vh 12px;
+    padding: 24px 16px;
+  }
+
+  .project-hero-col .empty-placeholder img,
+  .project-hero-col .empty-placeholder video {
+    height: min(46vh, 45vw) !important;
   }
 }
 
@@ -1871,6 +1877,7 @@ body:has(#aboutModal.active) #creatureHoverZone {
     width: 80vw;
     max-height: 55vh;
   }
+
   .zombie-modal {
     width: 80vw;
     height: 50vh;

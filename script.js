@@ -258,26 +258,13 @@ function updateColumnWidths() {
   const rail = document.getElementById('projectStreamRail');
   const railWidth = (rail && window.innerWidth > 600) ? rail.offsetWidth : 0;
   const isMobile = window.innerWidth <= 600;
+
+  // Each hero work sits centered on its own full stage with generous white space around it
   const fullStageWidth = isMobile ? window.innerWidth : Math.round(window.innerWidth - railWidth);
 
   const cols = grid.querySelectorAll('.grid-column');
   cols.forEach(col => {
-    if (col.classList.contains('project-hero-col') && !isProjectViewActive) {
-      const box = col.querySelector('.work-box');
-      const placeholder = col.querySelector('.empty-placeholder');
-      const media = col.querySelector('img, video');
-      const cs = box ? window.getComputedStyle(box) : null;
-      const padX = cs ? (parseFloat(cs.paddingLeft) + parseFloat(cs.paddingRight)) : 40;
-      const padY = cs ? (parseFloat(cs.paddingTop) + parseFloat(cs.paddingBottom)) : 120;
-      const stageH = (placeholder && placeholder.clientHeight > 0)
-        ? placeholder.clientHeight
-        : Math.max(200, (window.innerHeight - 44) - padY);
-      const ratio = getMediaRatio(media);
-      const colWidth = Math.max(220, Math.round(stageH * ratio + padX));
-      col.style.width = colWidth + 'px';
-    } else {
-      col.style.width = fullStageWidth + 'px';
-    }
+    col.style.width = fullStageWidth + 'px';
   });
 
   updateActiveStream();
