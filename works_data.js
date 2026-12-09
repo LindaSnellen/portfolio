@@ -38,7 +38,9 @@ const workStuffedAnimals = {
   materials: "Mixed textiles, photography, archival print",
   pictures: [
     "works/Looking for a lost memory/lostmemory.jpg",    // Main hero picture
-    "works/Looking for a lost memory/Final_knuffie.jpg",
+    "works/Looking for a lost memory/knuffie.jpg",
+    "works/Looking for a lost memory/coco.JPG",
+    "works/Looking for a lost memory/schaapje.jpg",
     "works/Looking for a lost memory/clownfamilg.png"
   ]
 };
