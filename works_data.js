@@ -119,7 +119,8 @@ const workVreemdeEend = {
   description: "An animated visual work exploring tactile character movement, narrative oddity, and the concept of the outsider.",
   materials: "Animation, video",
   pictures: [
-    "works/Vreemde eend in de bijt/Vreemde eend in de bijt.mp4"
+    "works/Vreemde eend in de bijt/Vreemde eend in de bijt.mp4",
+    "works/Vreemde eend in de bijt/DuckForGif.gif"
   ]
 };
 
