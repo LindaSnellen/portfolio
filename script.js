@@ -1340,25 +1340,18 @@ function clearRevealTimeouts() {
   revealTimeouts = [];
 }
 
-function revealAboutStory() {
+function revealAboutBlock(index) {
   const puppetHand = document.getElementById('aboutPuppetHand');
   if (puppetHand) {
     puppetHand.classList.add('hidden');
   }
-  clearRevealTimeouts();
-  const blocks = document.querySelectorAll('.about-text-block');
-  blocks.forEach(b => b.classList.add('revealed'));
-  const b1 = document.getElementById('aboutBlock1');
-  const b2 = document.getElementById('aboutBlock2');
-  const b3 = document.getElementById('aboutBlock3');
-  const b4 = document.getElementById('aboutBlock4');
-
-  if (b1) revealTimeouts.push(setTimeout(() => b1.classList.add('revealed'), 100));
-  if (b2) revealTimeouts.push(setTimeout(() => b2.classList.add('revealed'), 650));
-  if (b3) revealTimeouts.push(setTimeout(() => b3.classList.add('revealed'), 1200));
-  if (b4) revealTimeouts.push(setTimeout(() => b4.classList.add('revealed'), 1750));
-
-  aboutRevealed = true;
+  const block = document.getElementById('aboutBlock' + index);
+  if (block) {
+    block.classList.add('revealed');
+  }
+  if (index >= 4) {
+    aboutRevealed = true;
+  }
 }
 
 let puppetClickCount = 0;
@@ -1746,9 +1739,9 @@ if (zombieModal) {
 makeDraggable(zombieModal, zombieHeader, zombieCloseBtn);
 
 // Click or tap running creature on About page:
-// 1st click reveals the 4 story blocks.
-// 2nd click opens me_gif popup screen.
-// 3rd click (and subsequent clicks) opens LindaZombie 3D popup screen!
+// Clicks 1-4 reveal one alinea (paragraph) of text per click.
+// Click 5 opens me_gif popup screen.
+// Click 6+ opens LindaZombie 3D popup screen!
 if (creatureRunner) {
   creatureRunner.addEventListener('click', (e) => {
     e.stopPropagation();
@@ -1759,9 +1752,9 @@ if (creatureRunner) {
       }, 650);
     }
     puppetClickCount++;
-    if (puppetClickCount === 1) {
-      revealAboutStory();
-    } else if (puppetClickCount === 2) {
+    if (puppetClickCount >= 1 && puppetClickCount <= 4) {
+      revealAboutBlock(puppetClickCount);
+    } else if (puppetClickCount === 5) {
       openMeGifModal();
     } else {
       openZombieModal();
