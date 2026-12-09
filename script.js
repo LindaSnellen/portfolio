@@ -1435,9 +1435,9 @@ const meGifCloseBtn = document.getElementById('meGifCloseBtn');
 function openMeGifModal() {
   if (!meGifModal) return;
   if (!meGifModal.classList.contains('active')) {
-    meGifModal.style.left = '42%';
-    meGifModal.style.top = '48%';
-    meGifModal.style.transform = 'translate(-50%, -50%)';
+    meGifModal.style.left = '50%';
+    meGifModal.style.top = 'calc(var(--header-height) + 1.8rem)';
+    meGifModal.style.transform = 'translateX(-50%)';
     meGifModal.classList.add('active');
   }
   meGifModal.style.zIndex = ++modalZIndexCounter;
@@ -1712,9 +1712,9 @@ window.addEventListener('resize', () => {
 function openZombieModal() {
   if (!zombieModal) return;
   if (!zombieModal.classList.contains('active')) {
-    zombieModal.style.left = '58%';
-    zombieModal.style.top = '52%';
-    zombieModal.style.transform = 'translate(-50%, -50%)';
+    zombieModal.style.left = 'calc(50% + 22px)';
+    zombieModal.style.top = 'calc(var(--header-height) + 1.8rem + 28px)';
+    zombieModal.style.transform = 'translateX(-50%)';
     zombieModal.classList.add('active');
   }
   zombieModal.style.zIndex = ++modalZIndexCounter;
