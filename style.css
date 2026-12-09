@@ -457,8 +457,8 @@ body.popup-active .corner-hands {
 .left-info-bar {
   position: fixed;
   top: var(--header-height);
-  left: 0;
-  bottom: 0;
+  left: 1.5rem;
+  bottom: 12px;
   width: clamp(190px, 15.5vw, 240px);
   background: #ffffff;
   z-index: 110;
@@ -466,7 +466,7 @@ body.popup-active .corner-hands {
   flex-direction: column;
   justify-content: flex-end;
   align-items: center;
-  padding: 24px 16px 14px 16px;
+  padding: 24px 16px 8px 16px;
   overflow-y: auto;
   overflow-x: hidden;
   border: none;
@@ -565,9 +565,11 @@ body.project-view-active .left-info-bar {
   }
 
   .left-info-bar {
+    left: 1rem;
+    bottom: 12px;
     width: 65vw;
     max-width: 240px;
-    padding: 20px 14px 14px 14px;
+    padding: 20px 14px 8px 14px;
   }
 
   .left-info-hand-img {

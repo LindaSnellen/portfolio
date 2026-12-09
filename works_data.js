@@ -21,8 +21,8 @@
 const workJanKlaassen = {
   id: "jan-klaassen",
   title: "Jan Klaassen",
-  description: "Handcrafted puppet series exploring traditional Dutch folk storytelling through contemporary tactile forms.",
-  materials: "Sculpted clay, painted textiles, wood",
+  description: "",
+  materials: "",
   pictures: [
     "works/Jan Klaassen/Jan Klaassen.JPG",  // Main hero picture
     "works/Jan Klaassen/Janklaassen2.JPG",
@@ -34,8 +34,8 @@ const workJanKlaassen = {
 const workStuffedAnimals = {
   id: "stuffed-animals",
   title: "Looking for a lost memory",
-  description: "An evocative visual investigation into childhood nostalgia, weathered plush companions, and tactile memories.",
-  materials: "Mixed textiles, photography, archival print",
+  description: "",
+  materials: "",
   pictures: [
     "works/Looking for a lost memory/lostmemory.jpg",    // Main hero picture
     "works/Looking for a lost memory/knuffie.jpg",
@@ -49,8 +49,8 @@ const workStuffedAnimals = {
 const workPhotobook = {
   id: "photobook",
   title: "Clown in me",
-  description: "Intimate close-up bodily studies exploring form, skin texture, anatomical tension, and fragmented identity.",
-  materials: "35mm & digital photography, print spread",
+  description: "",
+  materials: "",
   pictures: [
     "works/Clown in me/mouth.jpg",         // Main hero picture
     "works/Clown in me/arm.png",
@@ -65,8 +65,8 @@ const workPhotobook = {
 const workCreatureButterfly = {
   id: "creature-butterfly",
   title: "Childhood Drawing Come To Life",
-  description: "Playful character animation and digital illustration studying whimsical creature behaviors and looping flight patterns.",
-  materials: "Digital 2D animation, hand-drawn loops",
+  description: "",
+  materials: "",
   pictures: [
     "works/Childhood Drawing Come To Life/creaturelooking.gif", // Main hero picture
     "works/Childhood Drawing Come To Life/butterflyflying.gif",
@@ -78,8 +78,8 @@ const workCreatureButterfly = {
 const workLeftovers = {
   id: "leftovers",
   title: "leftovers",
-  description: "Tactile material explorations and photographic studies of crafted remnants and soft forms.",
-  materials: "Sculpted textiles, photographic print",
+  description: "",
+  materials: "",
   pictures: [
     "works/leftovers/leftovers.JPG",           // Main hero picture
     "works/leftovers/0C1A6848.JPG",
@@ -91,8 +91,8 @@ const workLeftovers = {
 const workCalendar = {
   id: "calendar",
   title: "Ceaser's month",
-  description: "A seasonal woodblock print and typography calendar exploring celestial motifs, carved reliefs, and print cycles.",
-  materials: "Woodcut print, relief ink on cotton paper",
+  description: "",
+  materials: "",
   pictures: [
     "works/Ceaser's month/calenderPrint.jpeg", // Main hero picture
     "works/Ceaser's month/Calender.JPG"
@@ -103,8 +103,8 @@ const workCalendar = {
 const workPatterns = {
   id: "patterns",
   title: "patronen",
-  description: "Hand-screenprinted visual rhythm studies investigating geometric repetition, organic overlays, and ink transparency.",
-  materials: "Screenprint on heavy cartridge stock",
+  description: "",
+  materials: "",
   pictures: [
     "works/patronen/coverpatterns.jpg",  // Main hero picture
     "works/patronen/patternspage1.jpg",
@@ -117,8 +117,8 @@ const workPatterns = {
 const workVreemdeEend = {
   id: "vreemde-eend",
   title: "Vreemde eend in de bijt",
-  description: "An animated visual work exploring tactile character movement, narrative oddity, and the concept of the outsider.",
-  materials: "Animation, video",
+  description: "",
+  materials: "",
   pictures: [
     "works/Vreemde eend in de bijt/DuckForGif.gif",            // Main hero picture
     "works/Vreemde eend in de bijt/Vreemde eend in de bijt.mp4"
@@ -129,8 +129,8 @@ const workVreemdeEend = {
 const workBecoming = {
   id: "becoming",
   title: "The Becoming",
-  description: "A cinematic moving image study exploring metamorphosis, transformation, and bodily form.",
-  materials: "Video, sound",
+  description: "",
+  materials: "",
   pictures: [
     "works/Becoming/IamFreegif.gif",                           // Main hero picture
     "works/Becoming/Final_Becoming.mp4"

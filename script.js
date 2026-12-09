@@ -1191,9 +1191,9 @@ function generateProjectColumnsHTML(work) {
     ? work.pictures
     : (Array.isArray(work.images) && work.images.length > 0 ? work.images : ['works/sample_work_1.jpg']);
 
-  const title = work.title || 'Title';
-  const description = work.description || 'Description';
-  const materials = work.materials || 'Materials';
+  const title = work.title || '';
+  const description = work.description || '';
+  const materials = work.materials || '';
 
   function renderPictureCard(src) {
     const isVideo = src.toLowerCase().endsWith('.mp4');
@@ -1228,8 +1228,8 @@ function generateProjectColumnsHTML(work) {
         </button>
       </div>
       <div class="work-box work-text-box work-desc-box">
-        <p class="work-text-body">${description}</p>
-        ${(materials && materials.toLowerCase() !== 'materials') ? `<p class="work-text-body work-materials-text" style="margin-top: 0.85rem; font-weight: 500; opacity: 0.8;">${materials}</p>` : ''}
+        ${description ? `<p class="work-text-body">${description}</p>` : ''}
+        ${materials ? `<p class="work-text-body work-materials-text" style="margin-top: 0.85rem; font-weight: 500; opacity: 0.8;">${materials}</p>` : ''}
       </div>
     </div>
   `;
