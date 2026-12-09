@@ -241,7 +241,7 @@ function updateActiveStream(force = false) {
     } else {
       streamHTML += `
         <div class="stream-item" data-media-src="${src}" data-media-type="image">
-          <img src="${src}" alt="${work.title || 'Artwork'}">
+          <img src="${src}" alt="${work.title || 'Artwork'}" loading="lazy">
         </div>`;
     }
   });

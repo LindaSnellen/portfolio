@@ -5,7 +5,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Linda Snellen — Works</title>
-  <link rel="stylesheet" href="style.css?v=52">
+  <link rel="stylesheet" href="style.css?v=53">
 </head>
 
 <body>
@@ -311,24 +311,23 @@
 
   <!-- Full-Screen Page Transition Loading Screen -->
   <div id="pageLoader" class="page-loader" aria-hidden="true">
-    <video id="loaderVideo" class="loader-video" playsinline preload="auto" muted>
+    <video id="loaderVideo" class="loader-video" playsinline preload="none" muted>
       <source src="Loading_screens/Loading_screen.mp4" type="video/mp4">
     </video>
     <div id="loaderText" class="loader-text">Loading<span id="loaderDots" class="loader-dots">.</span></div>
   </div>
 
   <!-- 3D Library for LindaZombie (Three.js, fflate, FBXLoader, OrbitControls, 3D Model Data) -->
-  <script src="vendor/three.min.js"></script>
-  <script src="vendor/fflate.min.js"></script>
-  <script src="vendor/FBXLoader.js"></script>
-  <script src="vendor/OrbitControls.js"></script>
-  <script src="works/linda_zombie_data.js" async></script>
+  <script src="vendor/three.min.js" defer></script>
+  <script src="vendor/fflate.min.js" defer></script>
+  <script src="vendor/FBXLoader.js" defer></script>
+  <script src="vendor/OrbitControls.js" defer></script>
 
   <!-- Works Data (Edit project titles, descriptions, and popup images in this file!) -->
-  <script src="works_data.js?v=52"></script>
+  <script src="works_data.js?v=53"></script>
 
   <!-- Main JavaScript File -->
-  <script src="script.js?v=52"></script>
+  <script src="script.js?v=53"></script>
 </body>
 
 </html>
