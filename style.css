@@ -740,27 +740,35 @@ body.project-view-active .left-info-bar {
 }
 
 /* --------------------------------------------------------------------------
-   Full-Screen Hero Display for Childhood Drawing Come To Life GIF
+   Unified Equal-Height Hero Display (All images, GIFs, and videos match height)
    -------------------------------------------------------------------------- */
-.project-hero-col[data-project-id="creature-butterfly"] .work-box,
-.project-hero-col[data-project-id="creature-butterfly"] .empty-placeholder {
-  width: 100% !important;
-  height: 100% !important;
-  overflow: hidden;
+.project-hero-col .work-box {
+  padding: clamp(44px, 7.5vh, 84px) clamp(14px, 1.8vw, 28px);
 }
 
-.project-hero-col[data-project-id="creature-butterfly"] .empty-placeholder img,
-.project-hero-col[data-project-id="creature-butterfly"] .work-box img,
-.project-hero-col[data-project-id="creature-butterfly"] .empty-placeholder video,
-.project-hero-col[data-project-id="creature-butterfly"] .work-box video {
-  width: 100% !important;
+.project-hero-col .empty-placeholder {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.project-hero-col .empty-placeholder img,
+.project-hero-col .empty-placeholder video {
   height: 100% !important;
-  max-width: 100% !important;
+  width: auto !important;
   max-height: 100% !important;
-  object-fit: cover !important;
+  max-width: none !important;
+  object-fit: contain !important;
   display: block;
+  margin: auto;
   image-rendering: auto;
   image-rendering: -webkit-optimize-contrast;
+}
+
+@media (max-width: 600px) {
+  .project-hero-col .work-box {
+    padding: 15vh 12px;
+  }
 }
 
 .stream-header {

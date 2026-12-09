@@ -258,13 +258,26 @@ function updateColumnWidths() {
   const rail = document.getElementById('projectStreamRail');
   const railWidth = (rail && window.innerWidth > 600) ? rail.offsetWidth : 0;
   const isMobile = window.innerWidth <= 600;
-
-  // Each hero image fills the whole screen/stage!
   const fullStageWidth = isMobile ? window.innerWidth : Math.round(window.innerWidth - railWidth);
 
   const cols = grid.querySelectorAll('.grid-column');
   cols.forEach(col => {
-    col.style.width = fullStageWidth + 'px';
+    if (col.classList.contains('project-hero-col') && !isProjectViewActive) {
+      const box = col.querySelector('.work-box');
+      const placeholder = col.querySelector('.empty-placeholder');
+      const media = col.querySelector('img, video');
+      const cs = box ? window.getComputedStyle(box) : null;
+      const padX = cs ? (parseFloat(cs.paddingLeft) + parseFloat(cs.paddingRight)) : 40;
+      const padY = cs ? (parseFloat(cs.paddingTop) + parseFloat(cs.paddingBottom)) : 120;
+      const stageH = (placeholder && placeholder.clientHeight > 0)
+        ? placeholder.clientHeight
+        : Math.max(200, (window.innerHeight - 44) - padY);
+      const ratio = getMediaRatio(media);
+      const colWidth = Math.max(220, Math.round(stageH * ratio + padX));
+      col.style.width = colWidth + 'px';
+    } else {
+      col.style.width = fullStageWidth + 'px';
+    }
   });
 
   updateActiveStream();
@@ -620,12 +633,20 @@ window.addEventListener('DOMContentLoaded', () => {
             </video>
           `;
           const vid = placeholder.querySelector('video');
-          if (vid) vid.play().catch(() => { });
+          if (vid) {
+            vid.addEventListener('loadedmetadata', () => updateColumnWidths(), { once: true });
+            vid.play().catch(() => { });
+          }
         } else {
           placeholder.innerHTML = `
             <img src="${newHeroSrc}" alt="${work.title || 'Artwork'}" loading="lazy">
           `;
+          const im = placeholder.querySelector('img');
+          if (im && !im.complete) {
+            im.addEventListener('load', () => updateColumnWidths(), { once: true });
+          }
         }
+        updateColumnWidths();
       }
 
       // Re-render the side column stream with the updated picture positions
