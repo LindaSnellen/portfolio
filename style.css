@@ -1,0 +1,2116 @@
+/* ==========================================================================
+   Linda Snellen Portfolio — Interactive Creature Website
+   Clean Black & White Grid with Glitch Blur & Responsive Creature Scrollbar
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   Font Definitions: At Hauss Mono TRIAL
+   -------------------------------------------------------------------------- */
+@font-face {
+  font-family: 'At Hauss Mono TRIAL';
+  src: url('fonts/AtHaussMonoTRIAL-Regular.otf') format('opentype');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'At Hauss Mono TRIAL';
+  src: url('fonts/AtHaussMonoTRIAL-Medium.otf') format('opentype');
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'At Hauss Mono TRIAL';
+  src: url('fonts/AtHaussMonoTRIAL-Semibold.otf') format('opentype');
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'At Hauss Mono TRIAL';
+  src: url('fonts/AtHaussMonoTRIAL-Bold.otf') format('opentype');
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'At Hauss Mono TRIAL';
+  src: url('fonts/AtHaussMonoTRIAL-MediumItalic.otf') format('opentype');
+  font-weight: 500;
+  font-style: italic;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'At Hauss Mono TRIAL';
+  src: url('fonts/AtHaussMonoTRIAL-RegularItalic.otf') format('opentype');
+  font-weight: 400;
+  font-style: italic;
+  font-display: swap;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  cursor: none !important;
+}
+
+*:hover {
+  cursor: none !important;
+}
+
+:root {
+  --header-height: 44px;
+  --font-mono: 'At Hauss Mono TRIAL', 'Space Mono', 'Courier New', Courier, monospace;
+  --grid-border: none;
+  --transition-smooth: cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+html,
+body {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background-color: #ffffff;
+  font-family: var(--font-mono);
+  color: #000000;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  cursor: none;
+}
+
+#cursor {
+  position: fixed;
+  width: 100px;
+  height: 100px;
+  pointer-events: none;
+  transform: translate(-50%, -50%);
+  z-index: 20000;
+}
+
+#cursor img {
+  width: 100%;
+}
+
+/* --------------------------------------------------------------------------
+   Top Navigation Bar
+   -------------------------------------------------------------------------- */
+#navbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: var(--header-height);
+  background: transparent;
+  z-index: 120;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 1.5rem;
+  border-bottom: none;
+  pointer-events: auto;
+}
+
+.nav-left,
+.nav-center,
+.nav-right {
+  display: flex;
+  align-items: center;
+}
+
+.nav-center {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  height: var(--header-height);
+  justify-content: center;
+}
+
+.nav-brand {
+  font-family: 'At Hauss Mono TRIAL', var(--font-mono);
+  font-size: 15px;
+  color: #000000;
+  text-decoration: none;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.nav-brand:hover {
+  opacity: 1 !important;
+  color: #000000 !important;
+}
+
+.nav-link {
+  font-family: 'At Hauss Mono TRIAL', var(--font-mono);
+  font-size: 15px;
+  color: #000000;
+  text-decoration: none;
+  font-weight: 400;
+  letter-spacing: 0.02em;
+  cursor: pointer;
+  background: none;
+  border: none;
+  padding: 4px 8px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.nav-link:hover {
+  opacity: 1 !important;
+  color: #000000 !important;
+}
+
+.nav-hand {
+  height: 16px;
+  width: auto;
+  object-fit: contain;
+  pointer-events: none;
+  user-select: none;
+  display: inline-block;
+  vertical-align: middle;
+  transform-origin: center center;
+  will-change: transform;
+}
+
+/* Wiggle / shake animation for nav hands on word hover */
+@keyframes nav-hand-shake {
+  0% {
+    transform: translate(0, 0) rotate(0deg);
+  }
+
+  20% {
+    transform: translate(-2px, -1px) rotate(-6deg);
+  }
+
+  40% {
+    transform: translate(2px, 1px) rotate(6deg);
+  }
+
+  60% {
+    transform: translate(-2px, 1px) rotate(-4deg);
+  }
+
+  80% {
+    transform: translate(2px, -1px) rotate(4deg);
+  }
+
+  100% {
+    transform: translate(0, 0) rotate(0deg);
+  }
+}
+
+.nav-brand:hover .nav-hand,
+.nav-link:hover .nav-hand {
+  animation: nav-hand-shake 0.35s ease-in-out infinite;
+}
+
+/* --------------------------------------------------------------------------
+   Works Category Dropdown Menu (Prints, Moving Image, Puppetry)
+   -------------------------------------------------------------------------- */
+.works-category-dropdown {
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 200px;
+  background: transparent;
+  padding: 12px 16px 28px;
+  display: none;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  transition: none !important;
+  animation: none !important;
+  z-index: 1000;
+  border: none;
+  box-shadow: none !important;
+}
+
+/* Invisible bridge so mouse hover doesn't drop when moving into dropdown */
+.works-category-dropdown::before {
+  content: "";
+  position: absolute;
+  top: -12px;
+  left: 0;
+  right: 0;
+  height: 12px;
+  background: transparent;
+}
+
+/* Show dropdown instantly (no fade in or out) when hovering works while on works page */
+body:not(.about-active) .nav-center:hover .works-category-dropdown:not(.closed),
+body:not(.about-active) .nav-center.menu-open .works-category-dropdown:not(.closed) {
+  display: flex !important;
+  opacity: 1 !important;
+  pointer-events: auto !important;
+  visibility: visible !important;
+  transition: none !important;
+  animation: none !important;
+}
+
+.works-category-dropdown.closed {
+  display: none !important;
+}
+
+/* Rotate hands downward when hovering works on works page */
+@keyframes nav-hand-down-shake {
+  0% {
+    transform: translateY(0) rotate(var(--hand-rot, 90deg));
+  }
+
+  25% {
+    transform: translateY(2px) rotate(calc(var(--hand-rot, 90deg) - 5deg));
+  }
+
+  50% {
+    transform: translateY(-1px) rotate(calc(var(--hand-rot, 90deg) + 5deg));
+  }
+
+  75% {
+    transform: translateY(2px) rotate(calc(var(--hand-rot, 90deg) - 3deg));
+  }
+
+  100% {
+    transform: translateY(0) rotate(var(--hand-rot, 90deg));
+  }
+}
+
+body:not(.about-active) .nav-center:hover #navWorks .nav-hand-right,
+body:not(.about-active) .nav-center.menu-open #navWorks .nav-hand-right {
+  --hand-rot: 90deg;
+  transform: rotate(90deg) !important;
+  animation: nav-hand-down-shake 0.35s ease-in-out infinite !important;
+}
+
+body:not(.about-active) .nav-center:hover #navWorks .nav-hand-left,
+body:not(.about-active) .nav-center.menu-open #navWorks .nav-hand-left {
+  --hand-rot: -90deg;
+  transform: rotate(-90deg) !important;
+  animation: nav-hand-down-shake 0.35s ease-in-out infinite !important;
+}
+
+/* Category items in popup menu */
+.cat-item {
+  background: none;
+  border: none;
+  outline: none;
+  font-family: 'At Hauss Mono TRIAL', var(--font-mono), monospace;
+  font-size: 11px;
+  font-weight: 400;
+  letter-spacing: 0.05em;
+  color: #000000 !important;
+  text-transform: none;
+  cursor: pointer;
+  white-space: nowrap;
+  user-select: none;
+  padding: 6px 12px;
+  display: inline-block;
+  transform-origin: center center;
+  will-change: transform;
+  text-decoration: none;
+  opacity: 1 !important;
+}
+
+.cat-item.cat-prints {
+  --base-rot: rotate(-22deg);
+  transform: var(--base-rot);
+  margin-top: 10px;
+}
+
+.cat-item.cat-moving {
+  --base-rot: rotate(38deg);
+  transform: var(--base-rot);
+  margin-top: 48px;
+}
+
+.cat-item.cat-puppetry {
+  --base-rot: rotate(-41deg);
+  transform: var(--base-rot);
+  margin-top: 54px;
+  margin-bottom: 15px;
+}
+
+/* Playful shake animation for category items on hover without color change */
+@keyframes cat-shake {
+  0% {
+    transform: var(--base-rot) translate(0, 0);
+  }
+
+  20% {
+    transform: var(--base-rot) translate(-2px, -1px);
+  }
+
+  40% {
+    transform: var(--base-rot) translate(2px, 1px);
+  }
+
+  60% {
+    transform: var(--base-rot) translate(-2px, 1px);
+  }
+
+  80% {
+    transform: var(--base-rot) translate(2px, -1px);
+  }
+
+  100% {
+    transform: var(--base-rot) translate(0, 0);
+  }
+}
+
+.cat-item:hover {
+  opacity: 1 !important;
+  color: #000000 !important;
+  animation: cat-shake 0.35s ease-in-out infinite;
+}
+
+@media (max-width: 600px) {
+  .works-category-dropdown {
+    width: 170px;
+    padding: 10px 12px 20px;
+  }
+
+  .cat-item {
+    font-size: 11px;
+  }
+
+  .cat-item.cat-moving {
+    margin-top: 36px;
+  }
+
+  .cat-item.cat-puppetry {
+    margin-top: 40px;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   Interactive Corner Hands (Bottom Left: 1 hand -> 2 -> 3 -> 1 on hover)
+   -------------------------------------------------------------------------- */
+.corner-hands {
+  position: fixed;
+  bottom: 12px;
+  left: 1.5rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  z-index: 95;
+  min-width: 140px;
+  height: 24px;
+  padding: 0;
+  user-select: none;
+  cursor: default;
+  background: transparent;
+  border: none;
+  outline: none;
+  box-shadow: none !important;
+}
+
+.corner-hand {
+  height: 20px;
+  width: auto;
+  object-fit: contain;
+  pointer-events: none;
+  user-select: none;
+  display: none;
+  vertical-align: middle;
+  border: none;
+  box-shadow: none !important;
+  transform: none;
+  transition: none !important;
+  /* No fade in or out */
+}
+
+/* 1 hand in the beginning */
+.corner-hand.active {
+  display: inline-block !important;
+}
+
+.corner-hand-1 {
+  display: inline-block;
+}
+
+/* Hide on About view or when modals are active */
+body.about-active .corner-hands,
+body:has(#aboutModal.active) .corner-hands {
+  display: none !important;
+}
+
+body.popup-active .corner-hands {
+  opacity: 0.35;
+  pointer-events: none;
+}
+
+@media (max-width: 600px) {
+  .corner-hands {
+    bottom: 1rem;
+    left: 1rem;
+    gap: 6px;
+    min-width: 100px;
+  }
+
+  .corner-hand {
+    height: 13px;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   Carousel Viewport & Grid Container
+   -------------------------------------------------------------------------- */
+#viewport {
+  position: fixed;
+  top: var(--header-height);
+  left: 0;
+  width: 100vw;
+  height: calc(100vh - var(--header-height));
+  overflow: hidden;
+  background: #ffffff;
+  cursor: grab;
+}
+
+#viewport:active {
+  cursor: grabbing;
+}
+
+#grid {
+  display: flex;
+  flex-direction: row;
+  height: 100%;
+  width: max-content;
+  will-change: transform;
+}
+
+/* Columns adapt to the aspect ratio of artworks without cropping */
+.grid-column {
+  width: auto;
+  min-width: 220px;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  flex-shrink: 0;
+  border-right: none;
+}
+
+/* --------------------------------------------------------------------------
+   Single Big Horizontal Stroke (Hero Artwork Frame)
+   -------------------------------------------------------------------------- */
+.work-box {
+  width: 100%;
+  height: 100%;
+  position: relative;
+  overflow: visible;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  user-select: none;
+  background: #ffffff;
+  border: none;
+  border-bottom: none;
+  outline: none;
+  padding: clamp(24px, 3.5vw, 52px);
+  /* Generous gallery white space around hero picture */
+  box-sizing: border-box;
+}
+
+.work-box:hover {
+  background-color: #ffffff;
+}
+
+/* Letters/Numbers inside boxes removed */
+.slot-badge {
+  display: none !important;
+}
+
+/* --------------------------------------------------------------------------
+   Right-Side Vertical Stream Rail ("Going from down to up but small")
+   -------------------------------------------------------------------------- */
+.project-stream-rail {
+  position: fixed;
+  top: var(--header-height);
+  right: 0;
+  bottom: 0;
+  /* Extends all the way to the bottom */
+  width: clamp(160px, 16vw, 230px);
+  z-index: 100;
+  pointer-events: auto;
+  display: flex;
+  flex-direction: row;
+  /* Marquee on left side of the right column */
+  align-items: stretch;
+  background: #ffffff;
+  /* Just all white */
+  border-left: none;
+  box-shadow: none;
+}
+
+/* --------------------------------------------------------------------------
+   Left-Side Vertical Title Marquee (Continuous Loop from Up to Bottom)
+   -------------------------------------------------------------------------- */
+.stream-marquee {
+  width: 26px;
+  min-width: 26px;
+  height: 100%;
+  overflow: hidden;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  user-select: none;
+  pointer-events: none;
+  background: #ffffff;
+  padding: 0;
+}
+
+.stream-marquee-inner {
+  display: flex;
+  flex-direction: column;
+  white-space: nowrap;
+  animation: streamMarqueeLoop 110s linear infinite;
+  will-change: transform;
+}
+
+@keyframes streamMarqueeLoop {
+  0% {
+    transform: translateY(-50%);
+  }
+
+  100% {
+    transform: translateY(0%);
+  }
+}
+
+.stream-marquee-text {
+  writing-mode: vertical-rl;
+  white-space: nowrap;
+  font-family: 'At Hauss Mono TRIAL', var(--font-mono), monospace;
+  font-size: 11px;
+  font-weight: 400;
+  letter-spacing: 0.05em;
+  color: #000000;
+  text-transform: none;
+  display: block;
+  line-height: 1;
+}
+
+/* --------------------------------------------------------------------------
+   Full-Screen Hero Display for Childhood Drawing Come To Life GIF
+   -------------------------------------------------------------------------- */
+.project-hero-col[data-project-id="creature-butterfly"] .work-box,
+.project-hero-col[data-project-id="creature-butterfly"] .empty-placeholder {
+  width: 100% !important;
+  height: 100% !important;
+  overflow: hidden;
+}
+
+.project-hero-col[data-project-id="creature-butterfly"] .empty-placeholder img,
+.project-hero-col[data-project-id="creature-butterfly"] .work-box img,
+.project-hero-col[data-project-id="creature-butterfly"] .empty-placeholder video,
+.project-hero-col[data-project-id="creature-butterfly"] .work-box video {
+  width: 100% !important;
+  height: 100% !important;
+  max-width: 100% !important;
+  max-height: 100% !important;
+  object-fit: cover !important;
+  display: block;
+  image-rendering: auto;
+  image-rendering: -webkit-optimize-contrast;
+}
+
+.stream-header {
+  display: none !important;
+  /* No Project Details header */
+}
+
+.stream-container {
+  flex: 1;
+  overflow: hidden;
+  position: relative;
+  width: 100%;
+}
+
+.stream-track {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 16px 14px 16px 8px;
+  will-change: transform;
+  transition: none;
+  /* Driven synchronously in real-time by the carousel engine */
+}
+
+.stream-item {
+  width: 100%;
+  background: transparent;
+  border: none;
+  border-radius: 0;
+  display: block;
+  cursor: pointer;
+  overflow: visible;
+  padding: 0;
+  box-sizing: border-box;
+  box-shadow: none !important;
+  opacity: 1;
+}
+
+.stream-item:hover {
+  transform: none !important;
+  box-shadow: none !important;
+  border: none !important;
+  opacity: 1 !important;
+}
+
+/* Playful shake animation for stream images on hover (so user knows they can click without changing color) */
+@keyframes stream-img-shake {
+  0% {
+    transform: translate(0, 0) rotate(0deg);
+  }
+
+  20% {
+    transform: translate(-2px, -1px) rotate(-1.5deg);
+  }
+
+  40% {
+    transform: translate(2px, 1px) rotate(1.5deg);
+  }
+
+  60% {
+    transform: translate(-2px, 1px) rotate(-1deg);
+  }
+
+  80% {
+    transform: translate(2px, -1px) rotate(1deg);
+  }
+
+  100% {
+    transform: translate(0, 0) rotate(0deg);
+  }
+}
+
+.stream-item img,
+.stream-item video {
+  width: 100%;
+  height: auto;
+  max-width: 100%;
+  object-fit: contain;
+  display: block;
+  pointer-events: none;
+  border: none;
+  border-radius: 0;
+  box-shadow: none !important;
+  transform-origin: center center;
+  will-change: transform;
+}
+
+.stream-item:hover img,
+.stream-item:hover video {
+  animation: stream-img-shake 0.35s ease-in-out infinite;
+}
+
+
+/* --------------------------------------------------------------------------
+   Glitch Blurry Effect on Works & Placeholders
+   -------------------------------------------------------------------------- */
+.empty-placeholder,
+.card-preview {
+  width: 100%;
+  height: 100%;
+  position: relative;
+  overflow: visible;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  filter: none;
+  animation: none;
+}
+
+.empty-placeholder img,
+.empty-placeholder video,
+.work-box img,
+.work-box video,
+.project-media-box img,
+.project-media-box video {
+  max-width: 100%;
+  max-height: 100%;
+  width: auto;
+  height: auto;
+  object-fit: contain !important;
+  /* Full artwork visible with 0 cropping */
+  display: block;
+  margin: auto;
+  pointer-events: none;
+  -webkit-user-drag: none;
+  user-select: none;
+}
+
+/* Analog glitch displacement and chromatic aberration */
+@keyframes glitchAnalog {
+
+  0%,
+  100% {
+    filter: blur(3px) contrast(1.1);
+    transform: translate(0, 0);
+  }
+
+  24% {
+    filter: blur(3.2px) contrast(1.15);
+    transform: translate(-1px, 0.5px);
+  }
+
+  26% {
+    filter: blur(2px) contrast(1.3);
+    transform: translate(1.8px, -0.6px);
+  }
+
+  28% {
+    filter: blur(3px) contrast(1.1);
+    transform: translate(0, 0);
+  }
+
+  68% {
+    filter: blur(3.4px) contrast(1.12);
+    transform: translate(0.6px, -0.3px);
+  }
+
+  70% {
+    filter: blur(1.8px) contrast(1.25);
+    transform: translate(-1.5px, 0.6px);
+  }
+
+  72% {
+    filter: blur(3px) contrast(1.1);
+    transform: translate(0, 0);
+  }
+}
+
+/* When you hover over a work: BECOMES CRISP & NOT BLURRY (No zoom clipping)! */
+.work-box:hover .empty-placeholder,
+.work-box:hover .card-preview {
+  filter: blur(0px) contrast(1) !important;
+  box-shadow: none !important;
+  transform: none !important;
+  animation: none !important;
+  background-color: #ffffff;
+}
+
+.placeholder-icon,
+.placeholder-label {
+  display: none !important;
+}
+
+/* --------------------------------------------------------------------------
+   The Creature Scrollbar SVG & Eyes Interaction
+   Always pinned at bottom-center (immune to scaling down)
+   -------------------------------------------------------------------------- */
+/* --------------------------------------------------------------------------
+   Embedded SVG Scrollbar & Bottom Hand (Temporarily Removed as Requested)
+   -------------------------------------------------------------------------- */
+#Scrollbar,
+#bottomHand,
+#creatureHoverZone,
+#centerHint {
+  display: none !important;
+  visibility: hidden !important;
+  pointer-events: none !important;
+  opacity: 0 !important;
+}
+
+#Scrollbar {
+  position: fixed;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%) translateY(0);
+  width: 560px;
+  height: 310px;
+  max-width: 88vw;
+  max-height: 34vh;
+  z-index: 25;
+  background: transparent;
+  pointer-events: none;
+  transition: transform 0.5s cubic-bezier(0.25, 1, 0.5, 1);
+  will-change: transform;
+}
+
+/* When hidden/retracted: scrollbar goes completely DOWN below the screen */
+#Scrollbar.retracted {
+  transform: translateX(-50%) translateY(110%);
+  pointer-events: none;
+}
+
+/* --------------------------------------------------------------------------
+   Floating Bottom Hand Controller
+   Centered at bottom, pointing down, gently bobbing up and down
+   -------------------------------------------------------------------------- */
+#bottomHand {
+  position: fixed;
+  bottom: 10px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 36px;
+  height: 74px;
+  z-index: 35;
+  cursor: pointer;
+  pointer-events: auto;
+  opacity: 1;
+  animation: bottomHandBob 2.2s infinite ease-in-out;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+#bottomHand.hidden {
+  opacity: 0;
+  pointer-events: none;
+  transform: translateX(-50%) translateY(30px);
+  animation-play-state: paused;
+}
+
+.bottom-hand-img {
+  width: 72px;
+  height: auto;
+  transform: rotate(90deg);
+  flex-shrink: 0;
+  display: block;
+  user-select: none;
+  filter: drop-shadow(0 2px 6px rgba(0, 0, 0, 0.12));
+}
+
+@keyframes bottomHandBob {
+
+  0%,
+  100% {
+    transform: translateX(-50%) translateY(0);
+  }
+
+  50% {
+    transform: translateX(-50%) translateY(-14px);
+  }
+}
+
+/* Hover zone at bottom of page to keep scrollbar up */
+#creatureHoverZone {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  width: 100vw;
+  height: 180px;
+  z-index: 24;
+  pointer-events: auto;
+  background: transparent;
+}
+
+/* Interactive eye styling */
+#RechtsDicht-2 {
+  pointer-events: auto;
+  cursor: pointer;
+  opacity: 1;
+  transition: opacity 0.1s ease;
+  animation: winkRight 8s infinite ease-in-out;
+}
+
+#RechtsDicht {
+  pointer-events: auto;
+  cursor: pointer;
+  opacity: 1;
+}
+
+#LinksDicht-2 {
+  pointer-events: auto;
+  cursor: pointer;
+  opacity: 1;
+  transition: opacity 0.1s ease;
+  animation: winkLeft 10s infinite ease-in-out 3s;
+}
+
+#LinksDicht {
+  pointer-events: auto;
+  cursor: pointer;
+  opacity: 1;
+}
+
+/* Hover winking effect: reveals the closed eye underneath! */
+#RechtsDicht-2:hover {
+  opacity: 0 !important;
+}
+
+#LinksDicht-2:hover {
+  opacity: 0 !important;
+}
+
+/* Winking keyframes */
+@keyframes winkRight {
+
+  0%,
+  90%,
+  96%,
+  100% {
+    opacity: 1;
+  }
+
+  92%,
+  94% {
+    opacity: 0;
+  }
+}
+
+@keyframes winkLeft {
+
+  0%,
+  88%,
+  94%,
+  100% {
+    opacity: 1;
+  }
+
+  90%,
+  92% {
+    opacity: 0;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   Center Screen Refresh Hint ("Click Eyes To Scroll" with Hand Pointers)
+   -------------------------------------------------------------------------- */
+#centerHint {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%) scale(0.6);
+  z-index: 100;
+  pointer-events: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 2.2rem;
+  opacity: 1;
+}
+
+#centerHint.hidden {
+  opacity: 0;
+  transform: translate(-50%, -50%) scale(0.96);
+  pointer-events: none;
+}
+
+.pointer-hand {
+  width: clamp(55px, 7.5vw, 105px);
+  height: auto;
+  display: block;
+  user-select: none;
+  filter: drop-shadow(0 2px 8px rgba(0, 0, 0, 0.08));
+}
+
+.pointer-hand.hand-right {
+  transform: scaleX(-1);
+}
+
+.hint-text {
+  font-family: 'At Hauss Mono TRIAL', var(--font-mono), monospace;
+  font-size: clamp(18px, 2.3vw, 30px);
+  font-weight: 500;
+  font-style: italic;
+  color: #000000;
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+  user-select: none;
+}
+
+/* --------------------------------------------------------------------------
+   Project Popup Screen ("The Black Box" Modal)
+   Matches Linda Snellen work popup mockup with blurred background
+   -------------------------------------------------------------------------- */
+#modalBackdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(255, 255, 255, 0.20);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  z-index: 100;
+  display: none;
+}
+
+#modalBackdrop.active {
+  display: block;
+}
+
+body.popup-active #grid {
+  filter: blur(12px) !important;
+  pointer-events: none;
+}
+
+body.popup-active #navbar {
+  filter: blur(8px) !important;
+  opacity: 0.35;
+  pointer-events: none;
+}
+
+/* --------------------------------------------------------------------------
+   Work Details Popup Modal (Split Gallery Layout)
+   Left Screen (Media) + Transparent Blurred Spacer + Right Screen (Info)
+   -------------------------------------------------------------------------- */
+#popupContainer {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  height: 100dvh;
+  background: transparent;
+  border: none;
+  border-radius: 0;
+  z-index: 101;
+  display: none;
+  flex-direction: row;
+  overflow: hidden;
+  box-sizing: border-box;
+  pointer-events: none;
+}
+
+#popupContainer.active {
+  display: flex;
+}
+
+/* Left Column (Left Box): All Pictures Scrollable with Scrollbar on Left */
+.popup-media-col {
+  flex: 0 0 54%;
+  width: 54%;
+  height: 100%;
+  overflow-y: scroll;
+  overflow-x: hidden;
+  direction: rtl;
+  /* Puts scrollbar on the left side */
+  display: flex;
+  flex-direction: column;
+  background: #ffffff;
+  border-right: none;
+  padding: 0;
+  scrollbar-width: auto;
+  scrollbar-color: var(--scroll-thumb, #ff69b4) var(--scroll-track, #0000ff);
+  box-sizing: border-box;
+  pointer-events: auto;
+  z-index: 2;
+}
+
+/* Ensure media items inside stay standard left-to-right */
+.popup-media-col>* {
+  direction: ltr;
+}
+
+/* Middle Space between the boxes: Empty / Transparent so blurred background is seen */
+.popup-spacer-col {
+  flex: 1 1 auto;
+  height: 100%;
+  background: transparent;
+  box-sizing: border-box;
+  pointer-events: auto;
+  cursor: pointer;
+}
+
+
+
+/* Custom Artistic Scrollbar on Media Column */
+.popup-media-col::-webkit-scrollbar {
+  width: 20px;
+}
+
+.popup-media-col::-webkit-scrollbar-track {
+  background: var(--scroll-track, #0000ff);
+  border-left: none;
+}
+
+.popup-media-col::-webkit-scrollbar-thumb {
+  background: var(--scroll-thumb, #ff69b4);
+  border-radius: 999px;
+  border: 3.5px solid var(--scroll-track, #0000ff);
+  min-height: 48px;
+}
+
+.popup-media-col::-webkit-scrollbar-thumb:hover {
+  filter: brightness(1.12);
+}
+
+.popup-media-col::-webkit-scrollbar-button:vertical:decrement {
+  display: block;
+  height: 22px;
+  background-color: var(--scroll-track, #0000ff);
+  background-image: var(--scroll-arrow-up, url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'%3E%3Cpolygon points='5,2 1.5,8 8.5,8' fill='%23ff69b4'/%3E%3C/svg%3E"));
+  background-repeat: no-repeat;
+  background-position: center 6px;
+  background-size: 10px 10px;
+  border: none;
+}
+
+.popup-media-col::-webkit-scrollbar-button:vertical:increment {
+  display: block;
+  height: 22px;
+  background-color: var(--scroll-track, #0000ff);
+  background-image: var(--scroll-arrow-down, url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'%3E%3Cpolygon points='5,8 1.5,2 8.5,2' fill='%23ff69b4'/%3E%3C/svg%3E"));
+  background-repeat: no-repeat;
+  background-position: center 6px;
+  background-size: 10px 10px;
+  border: none;
+}
+
+.popup-media-block {
+  width: 100%;
+  margin: 0 0 2.5rem 0;
+  display: block;
+  background: transparent;
+  flex-shrink: 0;
+}
+
+.popup-media-block:last-child {
+  margin-bottom: 5rem;
+}
+
+.popup-media-block img,
+.popup-media-block video {
+  max-width: 100%;
+  max-height: 100%;
+  width: auto;
+  height: auto;
+  display: block;
+  margin: auto;
+  object-fit: contain;
+}
+
+/* Right Column (Right Box): Made a bit smaller, solid white with black left border */
+/* Right Column (Right Box): Compact white box matching Linda's mockup */
+.popup-info-col {
+  flex: 0 0 21%;
+  width: 21%;
+  min-width: 240px;
+  height: 100%;
+  position: relative;
+  background: #ffffff;
+  border-left: none;
+  display: flex;
+  flex-direction: column;
+  overflow-y: auto;
+  overflow-x: hidden;
+  box-sizing: border-box;
+  pointer-events: auto;
+  z-index: 2;
+}
+
+#closePopup {
+  position: absolute;
+  top: 1.2rem;
+  right: 1.4rem;
+  background: transparent;
+  color: #000000;
+  border: none;
+  font-family: 'At Hauss Mono TRIAL', var(--font-mono);
+  font-size: 24px;
+  line-height: 1;
+  cursor: pointer;
+  padding: 4px 8px;
+  z-index: 30;
+}
+
+#closePopup:hover {
+  opacity: 0.5;
+}
+
+.popup-info-inner {
+  padding: calc(var(--header-height) + 1.2rem) 1.8rem 3rem 1.8rem;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  box-sizing: border-box;
+}
+
+.popup-title-section {
+  margin-bottom: clamp(5rem, 24vh, 14rem);
+}
+
+.popup-title {
+  font-family: 'At Hauss Mono TRIAL', var(--font-mono);
+  font-size: 14.5px;
+  font-weight: 500;
+  color: #000000;
+  margin: 0;
+  text-align: left;
+  letter-spacing: 0;
+  line-height: 1.4;
+}
+
+.popup-desc-section {
+  display: flex;
+  flex-direction: column;
+}
+
+.popup-desc-heading {
+  font-family: 'At Hauss Mono TRIAL', var(--font-mono);
+  font-size: 14.5px;
+  font-weight: 500;
+  color: #000000;
+  margin: 0 0 1rem 0;
+  text-align: left;
+  letter-spacing: 0;
+}
+
+.popup-desc-text {
+  max-width: 100%;
+}
+
+.popup-desc-text p,
+.popup-desc-p {
+  font-family: 'At Hauss Mono TRIAL', var(--font-mono);
+  font-size: 13.5px;
+  line-height: 1.5;
+  color: #000000;
+  margin: 0 0 0.85rem 0;
+  letter-spacing: 0;
+}
+
+.popup-desc-p:last-child {
+  margin-bottom: 0;
+}
+
+/* --------------------------------------------------------------------------
+   About Page View (#aboutModal)
+   Clean full-screen centered layout with interactive story creature
+   -------------------------------------------------------------------------- */
+#aboutModal {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  width: 100%;
+  max-width: 100vw;
+  height: 100%;
+  height: 100dvh;
+  background: #ffffff;
+  z-index: 105;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  pointer-events: none;
+  overflow: hidden !important;
+  box-sizing: border-box;
+}
+
+#aboutModal.active {
+  display: flex;
+  pointer-events: auto;
+}
+
+/* When About page is active, hide ALL scrolling bars (side stream rail, creature scrollbar, bottom hand, hover zone) */
+body.about-active .project-stream-rail,
+body:has(#aboutModal.active) .project-stream-rail,
+body.about-active #Scrollbar,
+body:has(#aboutModal.active) #Scrollbar,
+body.about-active #bottomHand,
+body:has(#aboutModal.active) #bottomHand,
+body.about-active #creatureHoverZone,
+body:has(#aboutModal.active) #creatureHoverZone {
+  display: none !important;
+  opacity: 0 !important;
+  pointer-events: none !important;
+  visibility: hidden !important;
+}
+
+#aboutModal,
+#aboutModal * {
+  scrollbar-width: none !important;
+  -ms-overflow-style: none !important;
+}
+
+#aboutModal::-webkit-scrollbar,
+#aboutModal *::-webkit-scrollbar {
+  display: none !important;
+  width: 0 !important;
+  height: 0 !important;
+}
+
+/* Background video temporarily removed as requested */
+.about-bg-video {
+  display: none !important;
+}
+
+.about-container {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  max-width: 1440px;
+  height: 100%;
+  max-height: 100vh;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin: 0 auto;
+  padding: calc(var(--header-height) + 1.8rem) 2.5rem clamp(120px, 18vh, 180px) 2.5rem;
+  box-sizing: border-box;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.about-col {
+  width: 100%;
+  max-width: 320px;
+  display: flex;
+  flex-direction: column;
+  pointer-events: auto;
+}
+
+.about-col-left {
+  text-align: left;
+}
+
+.about-col-right {
+  text-align: right;
+  align-items: flex-end;
+}
+
+.about-text-block {
+  visibility: hidden;
+  opacity: 0;
+  pointer-events: none;
+  margin-bottom: 2.2rem;
+  transition: none !important;
+}
+
+.about-text-block:last-child {
+  margin-bottom: 0;
+}
+
+.about-text-block.revealed {
+  visibility: visible;
+  opacity: 1;
+  pointer-events: auto;
+  transition: none !important;
+}
+
+.about-text-block p {
+  font-family: 'At Hauss Mono TRIAL', var(--font-mono);
+  font-size: 14px;
+  line-height: 1.48;
+  color: #000000;
+  letter-spacing: 0;
+  margin: 0;
+}
+
+/* Floating Pointer Hand directly above the creature on About page */
+.about-puppet-hand {
+  position: absolute;
+  bottom: calc(100% + 8px);
+  left: 54%;
+  transform: translateX(-50%);
+  width: 36px;
+  height: 70px;
+  z-index: 25;
+  pointer-events: none;
+  animation: puppetHandBob 1.8s infinite ease-in-out;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.about-puppet-hand.hidden {
+  opacity: 0;
+  transform: translateX(-50%) translateY(-25px) scale(0.7);
+  animation-play-state: paused;
+}
+
+.about-puppet-hand-img {
+  width: 60px;
+  height: auto;
+  transform: rotate(90deg);
+  flex-shrink: 0;
+  display: block;
+  user-select: none;
+  filter: drop-shadow(0 2px 6px rgba(0, 0, 0, 0.14));
+}
+
+@keyframes puppetHandBob {
+
+  0%,
+  100% {
+    transform: translateX(-50%) translateY(0);
+  }
+
+  50% {
+    transform: translateX(-50%) translateY(-14px);
+  }
+}
+
+/* Running Creature Puppet along the bottom */
+.about-runner-track {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 20;
+  overflow: hidden;
+}
+
+.about-creature-runner {
+  position: absolute;
+  bottom: 12px;
+  left: 0;
+  width: clamp(220px, 25vw, 340px);
+  animation: creatureRunAcross 13s cubic-bezier(0.42, 0.0, 0.25, 1.0) infinite;
+  pointer-events: auto;
+  cursor: pointer;
+  will-change: transform;
+}
+
+.about-creature-bob {
+  width: 100%;
+  animation: creatureTrot 0.35s cubic-bezier(0.36, 0.07, 0.19, 0.97) infinite alternate;
+  transform-origin: 50% 90%;
+  will-change: transform;
+}
+
+.about-creature-img {
+  width: 100%;
+  height: auto;
+  display: block;
+  user-select: none;
+  pointer-events: none;
+  filter: drop-shadow(0 6px 14px rgba(0, 0, 0, 0.08));
+}
+
+/* Clicking the creature triggers an excited playful jump */
+.about-creature-runner.jumping .about-creature-bob {
+  animation: creatureJump 0.65s cubic-bezier(0.25, 1, 0.5, 1) forwards !important;
+}
+
+/* Smooth back-and-forth running path across the screen (kept comfortably inside viewport edges) */
+@keyframes creatureRunAcross {
+  0% {
+    transform: translate3d(clamp(40px, 5vw, 80px), 0, 0) scaleX(-1);
+  }
+
+  48% {
+    transform: translate3d(calc(100vw - 100% - clamp(40px, 5vw, 80px)), 0, 0) scaleX(-1);
+  }
+
+  50% {
+    transform: translate3d(calc(100vw - 100% - clamp(40px, 5vw, 80px)), 0, 0) scaleX(1);
+  }
+
+  98% {
+    transform: translate3d(clamp(40px, 5vw, 80px), 0, 0) scaleX(1);
+  }
+
+  100% {
+    transform: translate3d(clamp(40px, 5vw, 80px), 0, 0) scaleX(-1);
+  }
+}
+
+/* Tactile rhythmic galloping trot */
+@keyframes creatureTrot {
+  0% {
+    transform: translateY(0px) rotate(-3deg) scale(1.02, 0.98);
+  }
+
+  50% {
+    transform: translateY(-15px) rotate(1deg) scale(0.98, 1.03);
+  }
+
+  100% {
+    transform: translateY(0px) rotate(3.5deg) scale(1.03, 0.97);
+  }
+}
+
+/* Playful click jump animation */
+@keyframes creatureJump {
+  0% {
+    transform: translateY(0) scale(1.08, 0.92);
+  }
+
+  35% {
+    transform: translateY(-55px) rotate(12deg) scale(0.92, 1.12);
+  }
+
+  70% {
+    transform: translateY(-18px) rotate(-6deg);
+  }
+
+  100% {
+    transform: translateY(0) scale(1, 1);
+  }
+}
+
+/* --------------------------------------------------------------------------
+   Draggable Popup Windows for me_gif & LindaZombie (Interactive on About Page)
+   -------------------------------------------------------------------------- */
+.me-gif-modal {
+  position: fixed;
+  top: 48%;
+  left: 45%;
+  transform: translate(-50%, -50%);
+  width: clamp(200px, 20vw, 260px);
+  max-height: 62vh;
+  background: #ffffff;
+  border: 1px solid #000000;
+  box-shadow: none !important;
+  z-index: 10000;
+  display: none;
+  flex-direction: column;
+  overflow: hidden;
+  user-select: none;
+  touch-action: none;
+}
+
+.me-gif-modal.active {
+  display: flex !important;
+}
+
+.me-gif-header {
+  height: 26px;
+  background: #ffffff;
+  border-bottom: 1px solid #000000;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  padding: 0 8px;
+  cursor: grab;
+  user-select: none;
+  touch-action: none;
+  flex-shrink: 0;
+}
+
+.me-gif-header:active {
+  cursor: grabbing;
+}
+
+.me-gif-close {
+  background: none;
+  border: none;
+  outline: none;
+  font-family: 'At Hauss Mono TRIAL', var(--font-mono), monospace;
+  font-size: 14px;
+  color: #000000;
+  cursor: pointer;
+  padding: 2px 4px;
+  line-height: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.me-gif-close:hover {
+  font-weight: bold;
+}
+
+.me-gif-body {
+  padding: 0;
+  background: #000000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  max-height: calc(62vh - 26px);
+}
+
+.me-gif-img {
+  width: 100%;
+  height: auto;
+  max-height: calc(62vh - 26px);
+  object-fit: contain;
+  display: block;
+  user-select: none;
+  pointer-events: none;
+}
+
+/* LindaZombie 3D Popup Window */
+.zombie-modal {
+  position: fixed;
+  top: 52%;
+  left: 58%;
+  transform: translate(-50%, -50%);
+  width: clamp(220px, 22vw, 280px);
+  height: clamp(250px, 30vh, 350px);
+  background: #ffffff;
+  border: 1px solid #000000;
+  box-shadow: none !important;
+  z-index: 10001;
+  display: none;
+  flex-direction: column;
+  overflow: hidden;
+  user-select: none;
+  touch-action: none;
+}
+
+.zombie-modal.active {
+  display: flex !important;
+}
+
+.zombie-header {
+  height: 26px;
+  background: #ffffff;
+  border-bottom: 1px solid #000000;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  padding: 0 8px;
+  cursor: grab;
+  user-select: none;
+  touch-action: none;
+  flex-shrink: 0;
+}
+
+.zombie-header:active {
+  cursor: grabbing;
+}
+
+.zombie-close {
+  background: none;
+  border: none;
+  outline: none;
+  font-family: 'At Hauss Mono TRIAL', var(--font-mono), monospace;
+  font-size: 14px;
+  color: #000000;
+  cursor: pointer;
+  padding: 2px 4px;
+  line-height: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.zombie-close:hover {
+  font-weight: bold;
+}
+
+.zombie-body {
+  flex: 1;
+  position: relative;
+  background: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  width: 100%;
+  height: calc(100% - 26px);
+}
+
+.zombie-canvas {
+  width: 100% !important;
+  height: 100% !important;
+  display: block;
+  cursor: grab;
+}
+
+.zombie-canvas:active {
+  cursor: grabbing;
+}
+
+.zombie-loading {
+  position: absolute;
+  font-family: 'At Hauss Mono TRIAL', var(--font-mono), monospace;
+  font-size: 11px;
+  color: #000000;
+  letter-spacing: 0.05em;
+  pointer-events: none;
+}
+
+@media (max-width: 600px) {
+  .me-gif-modal {
+    width: 80vw;
+    max-height: 55vh;
+  }
+  .zombie-modal {
+    width: 80vw;
+    height: 50vh;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   Full-Screen Page Transition Loader (#pageLoader)
+   -------------------------------------------------------------------------- */
+.page-loader {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  z-index: 10000;
+  background: #000000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+  opacity: 0;
+  visibility: hidden;
+  cursor: none;
+}
+
+.page-loader.active {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+}
+
+.loader-video {
+  width: 100vw;
+  height: 100vh;
+  object-fit: cover;
+  display: block;
+  transform: scale(1.2);
+  transform-origin: center center;
+}
+
+.loader-text {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  font-family: 'At Hauss Mono TRIAL', var(--font-mono);
+  font-size: 15px;
+  font-weight: 400;
+  letter-spacing: 0.02em;
+  color: #ffffff;
+  z-index: 15;
+  pointer-events: none;
+  user-select: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  text-shadow: 0 1px 8px rgba(0, 0, 0, 0.8), 0 0 2px rgba(0, 0, 0, 0.9);
+  white-space: nowrap;
+}
+
+.loader-dots {
+  display: inline-block;
+  width: 18px;
+  text-align: left;
+}
+
+/* --------------------------------------------------------------------------
+   Responsive Breakpoints
+   -------------------------------------------------------------------------- */
+@media (max-width: 1024px) {
+  #centerHint {
+    gap: 1.5rem;
+  }
+}
+
+@media (max-width: 900px) {
+  #popupContainer {
+    flex-direction: column;
+    overflow-y: auto;
+    background: #ffffff;
+    pointer-events: auto;
+  }
+
+  body.popup-active #navbar {
+    opacity: 0.35;
+  }
+
+  .popup-media-col {
+    flex: none;
+    width: 100%;
+    height: auto;
+    max-height: 60vh;
+    direction: ltr;
+    background: #ffffff;
+    border-right: none;
+    border-bottom: none;
+    box-shadow: none;
+  }
+
+  .popup-spacer-col {
+    display: none;
+  }
+
+  .popup-info-col {
+    flex: none;
+    width: 100%;
+    min-width: 0;
+    height: auto;
+    background: #ffffff;
+    border-left: none;
+    overflow-y: visible;
+    box-shadow: none;
+  }
+
+  .popup-info-inner {
+    padding: 2rem 1.5rem 4rem 1.5rem;
+  }
+
+  .popup-title-section {
+    margin-bottom: 2rem;
+  }
+
+  #closePopup {
+    top: 1rem;
+    right: 1.2rem;
+  }
+
+  #aboutModal {
+    padding: calc(var(--header-height) + 1rem) 1.5rem 1rem 1.5rem;
+    align-items: flex-start;
+  }
+
+  .about-container {
+    flex-direction: column;
+    justify-content: flex-start;
+    padding: calc(var(--header-height) + 1rem) 1.5rem clamp(140px, 20vh, 200px) 1.5rem;
+    gap: 1.5rem;
+  }
+
+  .about-col {
+    max-width: 100%;
+  }
+
+  .about-col-right {
+    text-align: left;
+    align-items: flex-start;
+  }
+
+  .about-creature-runner {
+    width: clamp(180px, 35vw, 260px);
+  }
+}
+
+@media (max-width: 600px) {
+  .grid-column {
+    width: 85vw;
+  }
+
+  #navbar {
+    padding: 0 1rem;
+  }
+
+  .nav-brand,
+  .nav-link {
+    font-size: 13px;
+  }
+
+  #centerHint {
+    gap: 0.8rem;
+  }
+
+  .pointer-hand {
+    width: 48px;
+  }
+
+  .hint-text {
+    font-size: 16px;
+  }
+}
+
+
+/* --------------------------------------------------------------------------
+   Project Detail View (Alternating Pictures & Text Across Columns)
+   -------------------------------------------------------------------------- */
+.work-box.work-text-box {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: clamp(1.5rem, 3.5vw, 3rem);
+  background: #ffffff;
+  color: #000000;
+  text-align: center;
+  user-select: text;
+  cursor: default;
+}
+
+.work-text-title {
+  font-family: var(--font-mono);
+  font-size: clamp(13px, 1.1vw, 15px);
+  font-weight: 700;
+  line-height: 1.65;
+  color: #000000;
+  margin: 0;
+  text-align: center;
+  letter-spacing: normal;
+}
+
+.work-text-body {
+  font-family: var(--font-mono);
+  font-size: clamp(13px, 1.1vw, 15px);
+  line-height: 1.65;
+  color: #222222;
+  margin: 0 auto;
+  text-align: center;
+  max-width: 95%;
+}
+
+.project-back-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.65rem;
+  background: transparent;
+  border: none;
+  padding: 0.25rem 0.5rem;
+  margin-top: 0.85rem;
+  cursor: pointer;
+  outline: none;
+}
+
+.project-back-btn:hover {
+  opacity: 0.5;
+}
+
+.project-back-btn .back-hand {
+  height: clamp(12px, 1.0vw, 15px);
+  width: auto;
+  display: block;
+  user-select: none;
+  pointer-events: none;
+}
+
+.project-back-btn .hand-right {
+  transform: scaleX(-1);
+}
+
+.project-back-btn .back-btn-text {
+  font-family: 'At Hauss Mono TRIAL', var(--font-mono), monospace;
+  font-size: clamp(11px, 0.95vw, 13px);
+  font-weight: 500;
+  font-style: italic;
+  color: #000000;
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+  user-select: none;
+  line-height: 1;
+}
+
+/* --------------------------------------------------------------------------
+   Project View: Media Lightbox (Enlarged Artwork Box)
+   -------------------------------------------------------------------------- */
+.project-media-box {
+  cursor: pointer;
+}
+
+.project-media-box:hover {
+  opacity: 0.7;
+}
+
+.media-lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 250;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+}
+
+.media-lightbox.active {
+  display: flex;
+  pointer-events: auto;
+}
+
+.lightbox-backdrop {
+  position: absolute;
+  inset: 0;
+  background: rgba(255, 255, 255, 0.45);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  cursor: pointer;
+}
+
+.lightbox-box {
+  position: relative;
+  z-index: 2;
+  background: transparent;
+  max-width: 86vw;
+  max-height: 86vh;
+  padding: 0;
+  box-shadow: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+}
+
+.lightbox-close-btn {
+  position: fixed;
+  top: 1.6rem;
+  right: 2.2rem;
+  width: 44px;
+  height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: transparent;
+  border: none;
+  font-family: var(--font-mono);
+  font-size: 32px;
+  font-weight: 300;
+  line-height: 1;
+  color: #000000;
+  cursor: pointer;
+  padding: 0;
+  z-index: 300;
+  outline: none;
+}
+
+.lightbox-close-btn:hover {
+  opacity: 0.45;
+}
+
+.lightbox-media-wrapper {
+  width: 100%;
+  height: 100%;
+  max-width: 100%;
+  max-height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: transparent;
+  padding: 0;
+  border: none;
+}
+
+.lightbox-img,
+.lightbox-video {
+  max-width: 86vw;
+  max-height: 86vh;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  display: block;
+  user-select: none;
+  box-shadow: none !important;
+  border: none;
+}
+
+@media (max-width: 768px) {
+  .lightbox-box {
+    max-width: 92vw;
+    max-height: 88vh;
+    padding: 0;
+  }
+
+  .lightbox-img,
+  .lightbox-video {
+    max-width: 92vw;
+    max-height: 88vh;
+  }
+
+  .lightbox-close-btn {
+    top: 1rem;
+    right: 1.2rem;
+    font-size: 28px;
+    width: 36px;
+    height: 36px;
+  }
+}
+
+.project-back-img {
+  display: block;
+  height: clamp(14px, 1.2vw, 18px);
+  width: auto;
+  pointer-events: none;
+}
