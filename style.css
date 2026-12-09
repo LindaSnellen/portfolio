@@ -755,7 +755,7 @@ body.project-view-active .left-info-bar {
 
 .project-hero-col .empty-placeholder img,
 .project-hero-col .empty-placeholder video {
-  height: min(62vh, 35vw) !important;
+  height: min(64vh, 36vw) !important;
   width: auto !important;
   max-height: 100% !important;
   max-width: 100% !important;
@@ -764,43 +764,6 @@ body.project-view-active .left-info-bar {
   margin: auto;
   image-rendering: auto;
   image-rendering: -webkit-optimize-contrast;
-}
-
-/* Dynamic curated gallery placement per project (organic rhythm across the loop) */
-.project-hero-col[data-project-id="jan-klaassen"] .empty-placeholder {
-  transform: translate(-4vw, -4vh);
-}
-
-.project-hero-col[data-project-id="creature-butterfly"] .empty-placeholder {
-  transform: translate(3vw, 5vh);
-}
-
-.project-hero-col[data-project-id="photobook"] .empty-placeholder {
-  transform: translate(-1.5vw, -5.5vh);
-}
-
-.project-hero-col[data-project-id="stuffed-animals"] .empty-placeholder {
-  transform: translate(-5vw, 5vh);
-}
-
-.project-hero-col[data-project-id="vreemde-eend"] .empty-placeholder {
-  transform: translate(4.5vw, -4.5vh);
-}
-
-.project-hero-col[data-project-id="leftovers"] .empty-placeholder {
-  transform: translate(-3.5vw, 4vh);
-}
-
-.project-hero-col[data-project-id="calendar"] .empty-placeholder {
-  transform: translate(7vw, -3.5vh);
-}
-
-.project-hero-col[data-project-id="becoming"] .empty-placeholder {
-  transform: translate(-1.5vw, 5vh);
-}
-
-.project-hero-col[data-project-id="patterns"] .empty-placeholder {
-  transform: translate(4vw, -4.5vh);
 }
 
 @media (max-width: 600px) {
@@ -812,17 +775,6 @@ body.project-view-active .left-info-bar {
   .project-hero-col .empty-placeholder video {
     height: min(46vh, 45vw) !important;
   }
-
-  /* Keep subtle vertical dynamism on mobile without pushing off horizontal edges */
-  .project-hero-col[data-project-id="jan-klaassen"] .empty-placeholder { transform: translate(0, -4vh); }
-  .project-hero-col[data-project-id="creature-butterfly"] .empty-placeholder { transform: translate(0, 5vh); }
-  .project-hero-col[data-project-id="photobook"] .empty-placeholder { transform: translate(0, -5vh); }
-  .project-hero-col[data-project-id="stuffed-animals"] .empty-placeholder { transform: translate(0, 4vh); }
-  .project-hero-col[data-project-id="vreemde-eend"] .empty-placeholder { transform: translate(0, -4vh); }
-  .project-hero-col[data-project-id="leftovers"] .empty-placeholder { transform: translate(0, 4vh); }
-  .project-hero-col[data-project-id="calendar"] .empty-placeholder { transform: translate(4vw, -3vh); }
-  .project-hero-col[data-project-id="becoming"] .empty-placeholder { transform: translate(0, 5vh); }
-  .project-hero-col[data-project-id="patterns"] .empty-placeholder { transform: translate(0, -4vh); }
 }
 
 .stream-header {
